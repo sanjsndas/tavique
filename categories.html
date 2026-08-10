@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Categories · Tavique · Pizza Ember</title>
+    <!-- premium typography: sharp, modern serif + sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f9f6f0;
+            color: #1e1b18;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            line-height: 1.6;
+            padding: 0 1.5rem;
+        }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* ---------- BRAND ---------- */
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Instrument Serif', serif;
+            font-size: 2rem;
+            letter-spacing: -0.02em;
+            color: #2d2a26;
+        }
+        .brand-ember {
+            display: inline-block;
+            background: #d94f14;
+            color: #f9f6f0;
+            width: 2.2rem;
+            height: 2.2rem;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-12deg);
+            text-align: center;
+            line-height: 2.2rem;
+            font-size: 1.6rem;
+            font-weight: 300;
+            margin-right: 0.2rem;
+            box-shadow: 0 6px 12px rgba(217, 79, 20, 0.2);
+        }
+        .brand-tag {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: #7a6e64;
+            margin-left: 0.2rem;
+        }
+
+        /* ---------- TYPOGRAPHY ---------- */
+        h1, h2, h3, h4 {
+            font-family: 'Instrument Serif', serif;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+        .text-muted { color: #5f554a; }
+        .text-small { font-size: 0.85rem; }
+
+        /* ---------- NAV ---------- */
+        .nav-rail {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0 0.8rem;
+            border-bottom: 1px solid #e4dbd0;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.02em;
+            color: #2d2a26;
+        }
+        .nav-links a { transition: color 0.2s; }
+        .nav-links a:hover { color: #d94f14; }
+        .nav-cta {
+            background: #2d2a26;
+            color: #f9f6f0;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            transition: 0.2s;
+        }
+        .nav-cta:hover { background: #d94f14; }
+
+        /* ---------- CATEGORIES PAGE SPECIFIC ---------- */
+        .categories-header {
+            background: #f0e7dc;
+            padding: 2.5rem 2.5rem 2rem;
+            border-radius: 48px 48px 12px 12px;
+            margin-bottom: 3rem;
+            border-left: 8px solid #d94f14;
+        }
+        .categories-header h1 {
+            font-size: 3.2rem;
+            line-height: 1.1;
+            color: #1e1b18;
+        }
+        .categories-header .sub {
+            font-size: 1rem;
+            color: #3f3832;
+            margin-top: 0.5rem;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .categories-header .sub span {
+            background: #2d2a26;
+            color: #f0e7dc;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            letter-spacing: 0.04em;
+        }
+
+        /* grid categories */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3.5rem;
+        }
+        .category-card {
+            background: white;
+            padding: 1.8rem 1.5rem 1.5rem;
+            border-radius: 32px 8px 32px 8px;
+            border: 1px solid #ece3d9;
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+        .category-card:hover {
+            border-color: #d94f14;
+            box-shadow: 0 12px 28px rgba(217, 79, 20, 0.08);
+            transform: translateY(-4px);
+        }
+        .category-card .cat-icon {
+            font-size: 2.4rem;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        .category-card h3 {
+            font-size: 1.8rem;
+            font-family: 'Instrument Serif', serif;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            color: #1e1b18;
+        }
+        .category-card p {
+            color: #5f554a;
+            font-size: 0.9rem;
+            margin: 0.5rem 0 0.8rem;
+        }
+        .category-card .count {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #7a6e64;
+            background: #f0e7dc;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            display: inline-block;
+        }
+        .category-card .explore-link {
+            display: inline-block;
+            margin-top: 0.8rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #d94f14;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+        }
+        .category-card .explore-link:hover {
+            border-bottom-color: #d94f14;
+        }
+
+        /* featured category (larger) */
+        .featured-category {
+            background: #2d2a26;
+            color: #d4c9bd;
+            padding: 2rem 2.5rem;
+            border-radius: 60px 12px 60px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+            border-left: 8px solid #d94f14;
+        }
+        .featured-category .fc-content h2 {
+            font-size: 2.4rem;
+            color: white;
+            font-family: 'Instrument Serif', serif;
+        }
+        .featured-category .fc-content p {
+            color: #b4917a;
+            max-width: 500px;
+        }
+        .featured-category .fc-cta {
+            background: #d94f14;
+            color: white;
+            padding: 0.6rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .featured-category .fc-cta:hover {
+            background: #b43f0e;
+        }
+
+        /* footer */
+        .footer-coal {
+            background: #2d2a26;
+            color: #d4c9bd;
+            padding: 3rem 2rem 2rem;
+            border-radius: 60px 60px 12px 12px;
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+        .footer-coal a { color: #b4917a; transition: 0.2s; }
+        .footer-coal a:hover { color: #d94f14; }
+        .footer-coal .brand-ember { background: #b4917a; color: #2d2a26; }
+
+        @media (max-width: 800px) {
+            .categories-header { padding: 1.8rem; }
+            .footer-coal { grid-template-columns: 1fr 1fr; }
+            .nav-links { gap: 1rem; flex-wrap: wrap; }
+            .featured-category { flex-direction: column; align-items: flex-start; gap: 1rem; }
+        }
+        @media (max-width: 500px) {
+            .footer-coal { grid-template-columns: 1fr; }
+            .categories-header h1 { font-size: 2.4rem; }
+        }
+        .page-list { display: none; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- NAVIGATION (exactly as about/terms) -->
+    <nav class="nav-rail">
+        <div class="brand">
+            <span class="brand-ember">⟡</span>
+            Tavique <span class="brand-tag">Pizza Ember</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="terms.html">Terms Of Privacy</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="cookies.html">Cookies Policy</a>
+            <a href="disclaimer.html">Disclaimer</a>
+            <a href="categories.html" style="color:#d94f14;">Categories</a>
+        </div>
+    </nav>
+
+    <!-- CATEGORIES HEADER -->
+    <section class="categories-header">
+        <h1>⟡ Ember categories</h1>
+        <div class="sub">
+            <span>explore the forge</span>
+            <span>pizza · culture · craft</span>
+            <span>12 topics</span>
+        </div>
+        <p style="margin-top: 0.8rem; color: #3f3832; max-width: 80%; border-left: 4px solid #d94f14; padding-left: 1rem;">
+            From dough philosophy to fire wisdom — every category is a slice of the ember.
+        </p>
+    </section>
+
+    <!-- FEATURED CATEGORY (big) -->
+    <div class="featured-category">
+        <div class="fc-content">
+            <h2>⟡ Fire & Dough</h2>
+            <p>The heart of Tavique. Recipes, techniques, and the science of heat — for home bakers and wood‑fired pilgrims.</p>
+        </div>
+        <a href="#" class="fc-cta">View all →</a>
+    </div>
+
+    <!-- CATEGORY GRID (same style as terms body) -->
+    <div class="category-grid">
+        <div class="category-card">
+            <div class="cat-icon">🍕</div>
+            <h3>Classic pies</h3>
+            <p>Margherita, Marinara, and timeless Italian perfection.</p>
+            <span class="count">12 articles</span>
+            <a href="#" class="explore-link">Explore →</a>
+        </div>
+        <div class="category-card">
+            <div class="cat-icon">🔥</div>
+            <h3>Wood‑fired</h3>
+            <p>Master the flame with techniques, oven builds, and heat management.</p>
+            <span class="count">8 articles</span>
+            <a href="#" class="explore-link">Explore →</a>
+        </div>
+        <div class="category-card">
+            <div class="cat-icon">🌾</div>
+            <h3>Sourdough & ferments</h3>
+            <p>Natural leavening, biga, poolish — the alchemy of time.</p>
+            <span class="count">9 articles</span>
+            <a href="#" class="explore-link">Explore →</a>
+        </div>
+        <div class="category-card">
+            <div class="cat-icon">🧀</div>
+            <h3>Cheese & toppings</h3>
+            <p>Mozzarella, provolone, and the art of balance.</p>
+            <span class="count">7 articles</span>
+            <a href="#" class="explore-link">Explore →</a>
+        </div>
+        <div class="category-card">
+            <div class="cat-icon">🍷</div>
+            <h3>Pairings</h3>
+            <p>Wine, beer, and drinks that sing with pizza.</p>
+            <span class="count">5 articles</span>
+            <a href="#" class="explore-link">Explore →</a>
+        </div>
+        <div class="category-card">
+            <div class="cat-icon">📖</div>
+            <h3>Pizza culture</h3>
+            <p>Stories, history, and the global pizza renaissance.</p>
+            <span class="count">11 articles</span>
+            <a href="#" class="explore-link">Explore →</a>
+        </div>
+        <div class="category-card">
+            <div class="cat-icon">⚒️</div>
+            <h3>Tools & gear</h3>
+            <p>Peels, stones, steels, and must‑have kit.</p>
+            <span class="count">6 articles</span>
+            <a href="#" class="explore-link">Explore →</a>
+        </div>
+        <div class="category-card">
+            <div class="cat-icon">🌿</div>
+            <h3>Seasonal</h3>
+            <p>Spring asparagus, summer tomatoes, autumn squash.</p>
+            <span class="count">4 articles</span>
+            <a href="#" class="explore-link">Explore →</a>
+        </div>
+        <div class="category-card">
+            <div class="cat-icon">👨‍🍳</div>
+            <h3>Interviews</h3>
+            <p>Conversations with pizzaioli and bakers.</p>
+            <span class="count">7 articles</span>
+            <a href="#" class="explore-link">Explore →</a>
+        </div>
+        <div class="category-card">
+            <div class="cat-icon">📐</div>
+            <h3>Dough science</h3>
+            <p>Hydration, gluten, and the physics of crust.</p>
+            <span class="count">10 articles</span>
+            <a href="#" class="explore-link">Explore →</a>
+        </div>
+    </div>
+
+    <!-- FOOTER : same as about/terms -->
+    <footer class="footer-coal">
+        <div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.8rem;">
+                <span class="brand-ember" style="background: #b4917a; color: #2d2a26;">⟡</span>
+                <span style="font-family: 'Instrument Serif', serif; font-size: 1.6rem; color: white;">Tavique</span>
+            </div>
+            <p style="color: #b4917a; max-width: 80%;">Pizza Ember · journal of fire, dough & craft. Est. 2024.</p>
+            <p style="margin-top: 0.8rem; font-size: 0.8rem;">© 2026 · all rights reserved</p>
+        </div>
+        <div>
+            <h5 style="color: white; font-weight: 400;">Explore</h5>
+            <a href="index.html">Home</a><br><a href="#">Blog</a><br><a href="categories.html">Categories</a><br><a href="#">Archive</a>
+        </div>
+        <div>
+            <h5 style="color: white; font-weight: 400;">Info</h5>
+            <a href="about.html">About</a><br><a href="contact.html">Contact</a><br><a href="#">Editorial policy</a><br><a href="#">Authors</a>
+        </div>
+        <div>
+            <h5 style="color: white; font-weight: 400;">Legal</h5>
+            <a href="privacy.html">Privacy</a><br><a href="terms.html" style="color:#d94f14;">Terms</a><br><a href="cookies.html">Cookies</a><br><a href="disclaimer.html">Disclaimer</a>
+        </div>
+    </footer>
+
+    <!-- hidden page list (from original) -->
+    <div class="page-list">
+        <span>About · Team · Story · Values · Home · Blog · Categories · Contact · Privacy · Terms · Cookie · Disclaimer · Editorial · Authors · Archive · Resources · FAQ · Sitemap</span>
+    </div>
+</div>
+</body>
+</html>

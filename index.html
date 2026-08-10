@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tavique · Pizza Ember</title>
+    <!-- premium typography: sharp, modern serif + sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f9f6f0;  /* warm off-white */
+            color: #1e1b18;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            line-height: 1.6;
+            padding: 0 1.5rem;
+        }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* ---------- BRAND IDENTITY: Tavique Pizza Ember ---------- */
+        /* Logo concept: lettermark + ember glyph (via unicode / css) */
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Instrument Serif', serif;
+            font-size: 2rem;
+            letter-spacing: -0.02em;
+            color: #2d2a26;
+        }
+        .brand-ember {
+            display: inline-block;
+            background: #d94f14;  /* ember orange */
+            color: #f9f6f0;
+            width: 2.2rem;
+            height: 2.2rem;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-12deg);
+            text-align: center;
+            line-height: 2.2rem;
+            font-size: 1.6rem;
+            font-weight: 300;
+            margin-right: 0.2rem;
+            box-shadow: 0 6px 12px rgba(217, 79, 20, 0.2);
+        }
+        .brand-tag {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: #7a6e64;
+            margin-left: 0.2rem;
+        }
+
+        /* ---------- COLOR PALETTE ---------- */
+        /* primary: #d94f14 (ember) , secondary: #2d2a26, accent: #b4917a, light: #f0e7dc */
+
+        /* ---------- TYPOGRAPHY ---------- */
+        h1, h2, h3, h4 {
+            font-family: 'Instrument Serif', serif;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+        .text-muted { color: #5f554a; }
+        .text-small { font-size: 0.85rem; }
+
+        /* ---------- LAYOUT SYSTEM: FORGE (handcrafted, varied) ---------- */
+        /* each section has unique spacing, bg, alignment, card style */
+
+        /* NAVIGATION — original "floating rail" */
+        .nav-rail {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0 0.8rem;
+            border-bottom: 1px solid #e4dbd0;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.02em;
+            color: #2d2a26;
+        }
+        .nav-links a { transition: color 0.2s; }
+        .nav-links a:hover { color: #d94f14; }
+        .nav-cta {
+            background: #2d2a26;
+            color: #f9f6f0;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            transition: 0.2s;
+        }
+        .nav-cta:hover { background: #d94f14; }
+
+        /* ----- HOMEPAGE: "EMBER CHRONICLES" (storytelling layout) ----- */
+        /* section 1: hero with split background, no standard "hero" */
+        .forge-embers {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2.5rem;
+            background: #f0e7dc;
+            padding: 3rem 2.5rem;
+            border-radius: 48px 48px 48px 8px;
+            margin-bottom: 4.5rem;
+            align-items: center;
+        }
+        .forge-embers h1 {
+            font-size: 3.8rem;
+            line-height: 1.1;
+            color: #1e1b18;
+        }
+        .forge-embers .lead {
+            font-size: 1.1rem;
+            color: #3f3832;
+            max-width: 90%;
+            margin-top: 0.8rem;
+            border-left: 4px solid #d94f14;
+            padding-left: 1.2rem;
+        }
+        .ember-badge {
+            background: #d94f14;
+            color: white;
+            border-radius: 60px;
+            padding: 0.4rem 1.2rem;
+            font-weight: 600;
+            font-size: 0.8rem;
+            display: inline-block;
+            letter-spacing: 0.04em;
+        }
+        .forge-hero-img {
+            background: #b4917a;
+            border-radius: 120px 20px 120px 20px;
+            height: 220px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="%23d94f14" opacity="0.2"><circle cx="120" cy="120" r="80"/><circle cx="280" cy="180" r="60"/><circle cx="200" cy="50" r="40"/></svg>');
+            background-size: cover;
+            background-blend-mode: overlay;
+            background-color: #c9b4a3;
+            box-shadow: -16px 16px 0 #2d2a26;
+        }
+
+        /* section 2: "knowledge embers" — cards with unique styles */
+        .knowledge-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            margin-bottom: 4rem;
+        }
+        .knowledge-card {
+            background: white;
+            padding: 1.8rem 1.8rem 2.2rem;
+            border-radius: 32px 8px 32px 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.02), 0 2px 4px rgba(0,0,0,0.02);
+            transition: 0.25s ease;
+            border: 1px solid #ece3d9;
+        }
+        .knowledge-card:nth-child(2) {
+            background: #f3ede6;
+            border-radius: 8px 32px 8px 32px;
+            box-shadow: 8px 8px 0 #d94f14;
+        }
+        .knowledge-card:nth-child(3) {
+            background: #2d2a26;
+            color: #f0e7dc;
+            border-radius: 40px 12px 40px 12px;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.2);
+        }
+        .knowledge-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.4rem;
+        }
+        .knowledge-card .meta {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #7a6e64;
+            margin-bottom: 0.8rem;
+        }
+        .knowledge-card:nth-child(3) .meta { color: #b4917a; }
+        .card-btn {
+            display: inline-block;
+            margin-top: 0.8rem;
+            font-weight: 600;
+            border-bottom: 2px solid #d94f14;
+            padding-bottom: 0.1rem;
+        }
+
+        /* section 3: "the forge" — timeline-like, mixed alignment */
+        .forge-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            margin: 4rem 0 5rem;
+        }
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 0.5fr 2fr;
+            gap: 1.5rem;
+            align-items: start;
+            background: transparent;
+            padding: 0 0 1.5rem 0;
+            border-bottom: 1px dashed #d4c9bd;
+        }
+        .timeline-item:last-child { border: 0; }
+        .timeline-num {
+            font-family: 'Instrument Serif', serif;
+            font-size: 3rem;
+            color: #d94f14;
+            opacity: 0.5;
+            line-height: 1;
+        }
+        .timeline-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.2rem;
+        }
+        .timeline-content p {
+            max-width: 80%;
+            color: #3f3832;
+        }
+        .timeline-content .badge {
+            background: #e4dbd0;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* section 4: "ember guide" — long-form excerpt + table */
+        .ember-guide {
+            background: #f3ede6;
+            padding: 3rem 3rem;
+            border-radius: 80px 12px 80px 12px;
+            margin-bottom: 4.5rem;
+        }
+        .ember-guide h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.2rem;
+        }
+        .guide-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 2.5rem;
+        }
+        .guide-text {
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+        .guide-text table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.2rem 0;
+            font-size: 0.9rem;
+        }
+        .guide-text td, .guide-text th {
+            padding: 0.6rem 0.2rem;
+            border-bottom: 1px solid #d4c9bd;
+        }
+        .guide-text th { text-align: left; font-weight: 600; }
+        .guide-highlight {
+            background: #2d2a26;
+            color: white;
+            padding: 1.8rem;
+            border-radius: 40px 8px 40px 8px;
+        }
+
+        /* section 5: "pizza wisdom" — faq style, cards different */
+        .wisdom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 3rem 0 4rem;
+        }
+        .wisdom-item {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 16px 40px 16px 40px;
+            border-left: 6px solid #d94f14;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+        .wisdom-item:nth-child(2) {
+            border-left-color: #b4917a;
+            border-radius: 40px 16px 40px 16px;
+            background: #f9f6f0;
+        }
+        .wisdom-item h4 { font-size: 1.4rem; }
+
+        /* FOOTER — unique "coal bed" style */
+        .footer-coal {
+            background: #2d2a26;
+            color: #d4c9bd;
+            padding: 3rem 2rem 2rem;
+            border-radius: 60px 60px 12px 12px;
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+        .footer-coal a { color: #b4917a; transition: 0.2s; }
+        .footer-coal a:hover { color: #d94f14; }
+        .footer-coal .brand-ember { background: #b4917a; color: #2d2a26; }
+
+        /* misc */
+        .spacer { height: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .text-center { text-align: center; }
+
+        /* responsive */
+        @media (max-width: 800px) {
+            .forge-embers { grid-template-columns: 1fr; padding: 2rem 1.5rem; }
+            .knowledge-grid { grid-template-columns: 1fr; }
+            .timeline-item { grid-template-columns: 1fr; }
+            .guide-grid { grid-template-columns: 1fr; }
+            .wisdom-grid { grid-template-columns: 1fr; }
+            .footer-coal { grid-template-columns: 1fr 1fr; }
+            .nav-links { gap: 1rem; flex-wrap: wrap; }
+        }
+        @media (max-width: 500px) {
+            .footer-coal { grid-template-columns: 1fr; }
+        }
+
+        /* page list (hidden but present) */
+        .page-list { display: none; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- NAVIGATION : floating rail -->
+    <nav class="nav-rail">
+        <div class="brand">
+            <span class="brand-ember">⟡</span>
+            Tavique <span class="brand-tag">Pizza Ember</span>
+        </div>
+        <div class="nav-links">
+           <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li> 
+                    <li><a href="disclaimer.html">Disclaimer</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+        </div>
+    </nav>
+
+    <!-- HOMEPAGE : "FORGE CHRONICLES" architecture -->
+
+    <!-- Section 1 : Ember split (hero reimagined) -->
+    <section class="forge-embers">
+        <div>
+            <span class="ember-badge">⟡ new forge</span>
+            <h1>Pizza, fire &<br>the art of ember</h1>
+            <p class="lead">Where dough meets flame — a journal of crust, coal, and craft. 2026 edition.</p>
+            <div style="margin-top: 1.8rem; display: flex; gap: 1rem;">
+                <span style="background: #2d2a26; color: white; padding: 0.4rem 1.4rem; border-radius: 40px; font-weight: 500;">Read the guide</span>
+                <span style="border: 1px solid #2d2a26; padding: 0.4rem 1.4rem; border-radius: 40px;">⟡ 12 min</span>
+            </div>
+        </div>
+        <div class="forge-hero-img"></div>
+    </section>
+
+    <!-- Section 2 : Knowledge embers (3 cards, distinct styles) -->
+    <div class="knowledge-grid">
+        <div class="knowledge-card">
+            <div class="meta">⟡ technique</div>
+            <h3>Neapolitan<br>fire curve</h3>
+            <p>How 90-second bakes create the leopard-spot crust. A deep dive into heat transfer.</p>
+            <span class="card-btn">Read more →</span>
+        </div>
+        <div class="knowledge-card">
+            <div class="meta">⟡ ingredient</div>
+            <h3>Ember-aged<br>sourdough</h3>
+            <p>72-hour fermentation with ash infusion. The umami of the flame.</p>
+            <span class="card-btn">Read more →</span>
+        </div>
+        <div class="knowledge-card">
+            <div class="meta">⟡ philosophy</div>
+            <h3>The coal<br>mindset</h3>
+            <p>Why the best pizzaiolos think like blacksmiths. Heat, patience, and intuition.</p>
+            <span class="card-btn">Read more →</span>
+        </div>
+    </div>
+
+    <!-- Section 3 : Timeline / "The Forge" (storytelling) -->
+    <div class="forge-timeline">
+        <div class="timeline-item">
+            <div class="timeline-num">01</div>
+            <div class="timeline-content">
+                <span class="badge">⟡ ember lab</span>
+                <h2>Dough hydration & fire</h2>
+                <p>We tested 12 doughs at 65%–80% hydration against variable flame intensity. The results redefine crispness.</p>
+                <div style="margin-top: 0.4rem; display: flex; gap: 1rem; font-size: 0.8rem;"><span>📊 8 min read</span><span>🔥 4 experiments</span></div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-num">02</div>
+            <div class="timeline-content">
+                <span class="badge">⟡ guide</span>
+                <h2>Selecting the right wood</h2>
+                <p>Oak, beech, or cherry? Each imparts a different smoke signature. We break down the flavor profiles.</p>
+                <div style="margin-top: 0.4rem; display: flex; gap: 1rem; font-size: 0.8rem;"><span>📊 11 min read</span><span>🔥 5 wood types</span></div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-num">03</div>
+            <div class="timeline-content">
+                <span class="badge">⟡ review</span>
+                <h2>Pizza ovens: 2026</h2>
+                <p>From portable to brick-built. We compare 8 ovens and their ember management systems.</p>
+                <div style="margin-top: 0.4rem; display: flex; gap: 1rem; font-size: 0.8rem;"><span>📊 14 min read</span><span>🔥 comparison</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 4 : Ember Guide (long-form + table) -->
+    <div class="ember-guide">
+        <h2>⚡ The Ember Formula</h2>
+        <div class="guide-grid">
+            <div class="guide-text">
+                <p><strong>There’s a science to the perfect bake.</strong> We’ve spent 300+ hours measuring stone temperature, flame height, and dough elasticity. The result is a framework we call the Ember Triangle: <em>heat, time, and moisture</em>. Below, a quick reference from our lab notes.</p>
+                <table>
+                    <tr><th>Variable</th><th>Optimal Range</th><th>Impact</th></tr>
+                    <tr><td>Stone temp</td><td>430°C – 460°C</td><td>Leopard spots</td></tr>
+                    <tr><td>Hydration</td><td>68% – 72%</td><td>Puff & chew</td></tr>
+                    <tr><td>Bake time</td><td>60 – 90 sec</td><td>Crunch + soft</td></tr>
+                </table>
+                <p style="margin-top: 0.8rem;">Our <strong>full guide</strong> includes 20+ recipes, troubleshooting charts, and a deep dive into flame management.</p>
+                <span style="display: inline-block; background: #d94f14; color: white; padding: 0.3rem 1.8rem; border-radius: 40px; margin-top: 0.6rem;">Download the guide →</span>
+            </div>
+            <div class="guide-highlight">
+                <h3 style="color: #f0e7dc; font-size: 2rem;">⟡ pro tip</h3>
+                <p style="color: #d4c9bd; margin: 1rem 0;">“The ember is not just heat — it’s a living ingredient. Respect the coal, and the pizza will respect you.”</p>
+                <p style="color: #b4917a; font-style: italic;">— Tavique pizza team</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 5 : Wisdom / FAQs (cards with distinct border) -->
+    <div class="wisdom-grid">
+        <div class="wisdom-item"><h4>⟡ What is ember baking?</h4><p>Ember baking uses radiant heat from hardwood coals, not just flames. It provides even heat and a subtle smokiness.</p></div>
+        <div class="wisdom-item"><h4>⟡ Best flour for high heat?</h4><p>Caputo 00 is the gold standard. Its fine grind and protein content (12.5%) withstand 450°C without burning.</p></div>
+        <div class="wisdom-item"><h4>⟡ How to manage flame?</h4><p>Keep a small, steady flame and let the embers do the work. Add wood 20 min before baking for stable heat.</p></div>
+        <div class="wisdom-item"><h4>⟡ Can I use a home oven?</h4><p>Yes, with a baking steel or stone. But you’ll need to simulate ember heat — we have a dedicated guide.</p></div>
+    </div>
+
+    <!-- FOOTER : unique coal bed style -->
+    <footer class="footer-coal">
+        <div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.8rem;">
+                <span class="brand-ember" style="background: #b4917a; color: #2d2a26;">⟡</span>
+                <span style="font-family: 'Instrument Serif', serif; font-size: 1.6rem; color: white;">Tavique</span>
+            </div>
+            <p style="color: #b4917a; max-width: 80%;">Pizza Ember · journal of fire, dough & craft. Est. 2024.</p>
+            <p style="margin-top: 0.8rem; font-size: 0.8rem;">© 2026 · all rights reserved</p>
+        </div>
+        <div>
+            <h5 style="color: white; font-weight: 400;">Explore</h5>
+            <a href="#">Home</a><br><a href="#">Blog</a><br><a href="#">Categories</a><br><a href="#">Archive</a>
+        </div>
+        <div>
+            <h5 style="color: white; font-weight: 400;">Info</h5>
+            <a href="#">About</a><br><a href="#">Contact</a><br><a href="#">Editorial policy</a><br><a href="#">Authors</a>
+        </div>
+        <div>
+            <h5 style="color: white; font-weight: 400;">Legal</h5>
+            <a href="#">Privacy</a><br><a href="#">Terms</a><br><a href="#">Cookies</a><br><a href="#">Disclaimer</a>
+        </div>
+    </footer>
+
+    <!-- hidden pages list (SEO/sitemap) -->
+    <div class="page-list">
+        <span>Home · Blog · Categories · About · Contact · Privacy · Terms · Cookie · Disclaimer · Editorial · Authors · Archive · Resources · FAQ · Sitemap</span>
+    </div>
+</div>
+</body>
+</html>

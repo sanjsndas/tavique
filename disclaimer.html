@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tavique · Disclaimer · Pizza Ember</title>
+    <!-- premium typography: sharp, modern serif + sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f9f6f0;  /* warm off-white */
+            color: #1e1b18;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            line-height: 1.7;
+            padding: 0 1.5rem;
+        }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* ---------- BRAND IDENTITY: Tavique Pizza Ember ---------- */
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Instrument Serif', serif;
+            font-size: 2rem;
+            letter-spacing: -0.02em;
+            color: #2d2a26;
+        }
+        .brand-ember {
+            display: inline-block;
+            background: #d94f14;  /* ember orange */
+            color: #f9f6f0;
+            width: 2.2rem;
+            height: 2.2rem;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-12deg);
+            text-align: center;
+            line-height: 2.2rem;
+            font-size: 1.6rem;
+            font-weight: 300;
+            margin-right: 0.2rem;
+            box-shadow: 0 6px 12px rgba(217, 79, 20, 0.2);
+        }
+        .brand-tag {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: #7a6e64;
+            margin-left: 0.2rem;
+        }
+
+        /* ---------- TYPOGRAPHY ---------- */
+        h1, h2, h3, h4 {
+            font-family: 'Instrument Serif', serif;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+        .text-muted { color: #5f554a; }
+        .text-small { font-size: 0.85rem; }
+
+        /* ---------- LAYOUT SYSTEM ---------- */
+        .nav-rail {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0 0.8rem;
+            border-bottom: 1px solid #e4dbd0;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.02em;
+            color: #2d2a26;
+            flex-wrap: wrap;
+        }
+        .nav-links a { transition: color 0.2s; }
+        .nav-links a:hover { color: #d94f14; }
+        .nav-cta {
+            background: #2d2a26;
+            color: #f9f6f0;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            transition: 0.2s;
+        }
+        .nav-cta:hover { background: #d94f14; }
+
+        /* ----- DISCLAIMER PAGE SPECIFIC (matches privacy/cookies) ----- */
+        .privacy-header {
+            background: #2d2a26;
+            padding: 3rem 2.5rem;
+            border-radius: 60px 12px 60px 12px;
+            margin-bottom: 3rem;
+            color: #f0e7dc;
+        }
+        .privacy-header h1 {
+            font-size: 3.4rem;
+            color: #f9f6f0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .privacy-header h1 span {
+            background: #d94f14;
+            color: white;
+            font-size: 1.8rem;
+            padding: 0.2rem 1.2rem;
+            border-radius: 60px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+        .privacy-header .lead {
+            font-size: 1.2rem;
+            color: #b4917a;
+            max-width: 70%;
+            border-left: 4px solid #d94f14;
+            padding-left: 1.5rem;
+            margin-top: 0.8rem;
+        }
+        .privacy-header .last-updated {
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: #7a6e64;
+        }
+
+        /* main content */
+        .privacy-content {
+            background: white;
+            padding: 3rem 3.5rem;
+            border-radius: 32px 8px 32px 8px;
+            border: 1px solid #ece3d9;
+            margin-bottom: 4rem;
+        }
+        .privacy-content h2 {
+            font-size: 2.2rem;
+            margin-top: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #2d2a26;
+        }
+        .privacy-content h2:first-of-type {
+            margin-top: 0;
+        }
+        .privacy-content h3 {
+            font-size: 1.4rem;
+            margin-top: 1.8rem;
+            margin-bottom: 0.3rem;
+            color: #2d2a26;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+        .privacy-content p {
+            margin-bottom: 1rem;
+            color: #2d2a26;
+        }
+        .privacy-content ul {
+            margin: 0.5rem 0 1.5rem 1.8rem;
+            color: #2d2a26;
+        }
+        .privacy-content ul li {
+            margin-bottom: 0.4rem;
+        }
+        .privacy-content .highlight-box {
+            background: #f0e7dc;
+            padding: 1.5rem 2rem;
+            border-radius: 40px 8px 40px 8px;
+            border-left: 6px solid #d94f14;
+            margin: 1.5rem 0;
+        }
+        .privacy-content .highlight-box strong {
+            color: #d94f14;
+        }
+        .privacy-content a {
+            color: #d94f14;
+            border-bottom: 1px dotted #d94f14;
+        }
+        .privacy-content a:hover {
+            border-bottom: 2px solid #d94f14;
+        }
+
+        /* table for cookie list (reuse) */
+        .cookie-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0 2rem;
+            font-size: 0.95rem;
+        }
+        .cookie-table th {
+            text-align: left;
+            background: #2d2a26;
+            color: #f0e7dc;
+            padding: 0.6rem 1rem;
+            font-weight: 600;
+        }
+        .cookie-table td {
+            padding: 0.6rem 1rem;
+            border-bottom: 1px solid #e4dbd0;
+        }
+        .cookie-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* FOOTER — unique "coal bed" style */
+        .footer-coal {
+            background: #2d2a26;
+            color: #d4c9bd;
+            padding: 3rem 2rem 2rem;
+            border-radius: 60px 60px 12px 12px;
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+        .footer-coal a { color: #b4917a; transition: 0.2s; }
+        .footer-coal a:hover { color: #d94f14; }
+        .footer-coal .brand-ember { background: #b4917a; color: #2d2a26; }
+
+        /* responsive */
+        @media (max-width: 800px) {
+            .privacy-content { padding: 2rem 1.5rem; }
+            .privacy-header .lead { max-width: 100%; }
+            .privacy-header h1 { font-size: 2.6rem; flex-wrap: wrap; }
+            .footer-coal { grid-template-columns: 1fr 1fr; }
+            .nav-links { gap: 1rem; }
+        }
+        @media (max-width: 500px) {
+            .footer-coal { grid-template-columns: 1fr; }
+        }
+        .page-list { display: none; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- NAVIGATION : floating rail -->
+    <nav class="nav-rail">
+        <div class="brand">
+            <span class="brand-ember">⟡</span>
+            Tavique <span class="brand-tag">Pizza Ember</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="terms.html">Terms Of Privacy</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="cookies.html">Cookies Policy</a>
+            <a href="disclaimer.html">Disclaimer</a>
+            <a href="categories.html">Categories</a>
+        </div>
+    </nav>
+
+    <!-- DISCLAIMER HEADER -->
+    <section class="privacy-header">
+        <h1>
+            <span>⚖️</span> Disclaimer
+        </h1>
+        <p class="lead">Honest words, hot slices. We share our passion for pizza with transparency — but please, use your own judgment.</p>
+        <p class="last-updated">📅 Last updated: August 6, 2026</p>
+    </section>
+
+    <!-- DISCLAIMER CONTENT -->
+    <main class="privacy-content">
+
+        <h2>General information</h2>
+        <p>Welcome to Tavique · Pizza Ember. The content on this website — including articles, recipes, opinions, and recommendations — is for informational and entertainment purposes only. We are pizza enthusiasts, not professional chefs, nutritionists, or legal advisors.</p>
+        <p>All information is provided <strong>“as is”</strong>, and we make no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, suitability, or availability of any content. Any reliance you place on such information is strictly at your own risk.</p>
+
+        <div class="highlight-box">
+            <strong>🔥 The short version:</strong> We love pizza, but we're not liable for what you do with our recipes, oven temperatures, or topping combinations. Be smart, be safe.
+        </div>
+
+        <h2>External links</h2>
+        <p>Our website may contain links to third-party websites or services that are not owned or controlled by Tavique. We have no control over, and assume no responsibility for, the content, privacy policies, or practices of any third-party sites. We do not endorse the content of any linked site unless explicitly stated.</p>
+
+        <h2>Affiliate & advertising disclosure</h2>
+        <p>Some of the links on this site may be affiliate links. This means that if you click on the link and make a purchase, we may receive a small commission at no extra cost to you. We only recommend products and tools that we genuinely believe in — no compromises on quality.</p>
+        <p>We do not accept paid sponsorships that compromise our editorial integrity. Any sponsored content will be clearly marked as such.</p>
+
+        <h2>Recipe & cooking disclaimer</h2>
+        <ul>
+            <li><strong>Oven temperatures:</strong> We provide temperature guidelines based on our equipment. Always use an oven thermometer and adjust to your own appliance.</li>
+            <li><strong>Allergens:</strong> Please be aware of your own allergies and dietary restrictions. We are not responsible for any adverse reactions to ingredients mentioned in our content.</li>
+            <li><strong>Dough handling:</strong> Fermentation times and hydration levels can vary — we encourage experimentation but cannot guarantee results.</li>
+        </ul>
+
+        <h2>Limitation of liability</h2>
+        <p>In no event shall Tavique · Pizza Ember, its authors, or contributors be liable for any direct, indirect, incidental, consequential, or special damages arising out of or in any way connected with your use of this website. This includes, but is not limited to, damages for loss of profits, data, or other intangible losses.</p>
+
+        <h2>Professional advice</h2>
+        <p>Nothing on this site constitutes professional advice — whether legal, financial, medical, or otherwise. Always consult a qualified professional for matters that require expertise.</p>
+
+        <div class="highlight-box">
+            <strong>📬 Questions?</strong> We're always open to a slice of conversation. Reach us at <a href="mailto:hello@tavique.com">hello@tavique.com</a> or via our <a href="contact.html">contact page</a>.
+        </div>
+
+        <p style="margin-top: 2rem; font-size: 0.9rem; color: #5f554a;">By using this website, you accept this disclaimer in full. If you disagree with any part of this disclaimer, please do not use our site.</p>
+
+    </main>
+
+    <!-- extra: small ember note -->
+    <div style="background: #e4dbd0; padding: 1.5rem 2rem; border-radius: 80px 8px 80px 8px; margin-bottom: 2.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center;">
+        <span style="font-weight: 500;">⟡ Clarity is as essential as good crust.</span>
+        <span style="background: #2d2a26; color: white; padding: 0.2rem 1.4rem; border-radius: 40px; font-size: 0.8rem;">⚖️ Read & enjoy</span>
+    </div>
+
+    <!-- FOOTER : coal bed style -->
+    <footer class="footer-coal">
+        <div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.8rem;">
+                <span class="brand-ember" style="background: #b4917a; color: #2d2a26;">⟡</span>
+                <span style="font-family: 'Instrument Serif', serif; font-size: 1.6rem; color: white;">Tavique</span>
+            </div>
+            <p style="color: #b4917a; max-width: 80%;">Pizza Ember · journal of fire, dough & craft. Est. 2024.</p>
+            <p style="margin-top: 0.8rem; font-size: 0.8rem;">© 2026 · all rights reserved</p>
+        </div>
+        <div>
+            <h5 style="color: white; font-weight: 400;">Explore</h5>
+            <a href="#">Home</a><br><a href="#">Blog</a><br><a href="#">Categories</a><br><a href="#">Archive</a>
+        </div>
+        <div>
+            <h5 style="color: white; font-weight: 400;">Info</h5>
+            <a href="#">About</a><br><a href="#">Contact</a><br><a href="#">Editorial policy</a><br><a href="#">Authors</a>
+        </div>
+        <div>
+            <h5 style="color: white; font-weight: 400;">Legal</h5>
+            <a href="privacy.html">Privacy</a><br><a href="#">Terms</a><br><a href="cookies.html">Cookies</a><br><a href="disclaimer.html">Disclaimer</a>
+        </div>
+    </footer>
+
+    <!-- hidden pages list (SEO/sitemap) -->
+    <div class="page-list">
+        <span>Home · Blog · Categories · About · Contact · Privacy · Terms · Cookie · Disclaimer · Editorial · Authors · Archive · Resources · FAQ · Sitemap</span>
+    </div>
+</div>
+</body>
+</html>
